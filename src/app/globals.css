@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --hud: rgba(45, 212, 240, 0.55);
+}
+
+/* Premium dark trading SaaS: readable Inter body, Chakra Petch reserved for
+   brand moments. Subtle Free Agent flavor — not a military terminal. */
+body {
+  @apply bg-void text-ink font-body antialiased text-[15px] leading-relaxed;
+  background-image:
+    radial-gradient(1100px 520px at 85% -8%, rgba(45, 212, 240, 0.05), transparent 60%),
+    radial-gradient(900px 480px at 8% 108%, rgba(46, 230, 168, 0.04), transparent 60%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { @apply font-display; }
+
+/* All custom component classes live in @layer components so Tailwind UTILITIES
+   used in JSX (e.g. border-intel/50, bg-panel2 on a selected card) correctly
+   override them. Defining these after @tailwind utilities was silently
+   swallowing selected/active states. */
+@layer components {
+  /* ----------------------------------------------------------- surfaces --- */
+  .card { @apply bg-panel border border-line rounded-xl; }
+  .card-hover { @apply card transition-all hover:border-intel/40 hover:shadow-glow-cyan; }
+  .tile { @apply card px-4 py-3; }
+
+  /* Brand hero frame — corner accents, used sparingly (hero panels only). */
+  .hud-frame {
+    position: relative;
+    --bw: 2px; --bl: 16px;
+    background-image:
+      linear-gradient(var(--hud), var(--hud)), linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)), linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)), linear-gradient(var(--hud), var(--hud)),
+      linear-gradient(var(--hud), var(--hud)), linear-gradient(var(--hud), var(--hud));
+    background-repeat: no-repeat;
+    background-size:
+      var(--bl) var(--bw), var(--bw) var(--bl), var(--bl) var(--bw), var(--bw) var(--bl),
+      var(--bl) var(--bw), var(--bw) var(--bl), var(--bl) var(--bw), var(--bw) var(--bl);
+    background-position:
+      top left, top left, top right, top right,
+      bottom left, bottom left, bottom right, bottom right;
+  }
+
+  .dotgrid {
+    background-image: radial-gradient(rgba(45, 212, 240, 0.10) 1px, transparent 1.6px);
+    background-size: 24px 24px;
+  }
+  .scanlines { background-image: none; } /* retired — kept so older markup doesn't break */
+
+  /* --------------------------------------------------------- typography --- */
+  .section-label { @apply text-xs font-semibold uppercase tracking-wider text-intel/90; }
+  .section-title { @apply text-sm font-semibold text-muted; }
+  .label { @apply text-xs font-medium text-muted; }
+  .hud-title { @apply font-display font-bold; letter-spacing: 0.04em; }
+  .help-text { @apply text-sm text-muted leading-relaxed; }
+
+  .status-dot { @apply inline-block h-1.5 w-1.5 rounded-full bg-mission animate-pulse-slow; }
+
+  /* ----------------------------------------------------------- controls --- */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-approve { @apply btn bg-mission/15 text-mission border border-mission/50 hover:bg-mission/25 hover:shadow-glow; }
+  .btn-reject { @apply btn bg-danger/10 text-danger border border-danger/40 hover:bg-danger/20; }
+  .btn-neutral { @apply btn bg-panel2 text-ink border border-line hover:border-intel/50; }
+  .btn-luna { @apply btn bg-luna/10 text-luna border border-luna/40 hover:bg-luna/20; }
+  .btn-intel { @apply btn bg-cyan-400/10 text-cyan-300 border border-cyan-400/40 hover:bg-cyan-400/20 hover:shadow-glow-cyan; }
+  .btn-primary { @apply btn bg-intel text-void border border-intel hover:shadow-glow-cyan font-bold; }
+
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium border; }
+  .chip-classified { @apply chip text-intel border-intel/40 bg-intel/10; }
+  .chip-secure { @apply chip text-mission border-mission/40 bg-mission/10; }
+  .chip-warn { @apply chip text-amber border-amber/40 bg-amber/10; }
+  .chip-danger { @apply chip text-danger border-danger/40 bg-danger/10; }
+  .chip-ghost { @apply chip text-muted border-line bg-panel2; }
+  .chip-luna { @apply chip text-luna border-luna/40 bg-luna/10; }
+
+  .input { @apply w-full rounded-lg bg-panel2 border border-line px-3 py-2 text-sm text-ink placeholder-muted focus:outline-none focus:border-intel/60; }
+
+  /* Selectable cards (onboarding, settings). Use .toggle-card-on for the
+     selected state — defined after .toggle-card so it always wins. */
+  .toggle-card { @apply card p-3 text-left w-full transition-all hover:border-muted cursor-pointer; }
+  .toggle-card-on { @apply border-intel bg-panel2 shadow-glow-cyan; }
+
+  /* Filter chips */
+  .matrix-chip { @apply chip cursor-pointer whitespace-nowrap transition-colors font-medium; }
+  .matrix-on { @apply text-intel border-intel/50 bg-intel/10; }
+  .matrix-off { @apply text-muted border-line bg-panel2 hover:text-ink hover:border-muted; }
+
+  /* Checklist rows (Live Trading, onboarding) */
+  .check-row { @apply flex items-start gap-3 card p-4; }
+  .check-pass { @apply text-mission; }
+  .check-wait { @apply text-amber; }
+  .check-fail { @apply text-danger; }
+
+  /* Legacy alias so untouched pages keep rendering */
+  .tracking-hud { letter-spacing: 0.08em; }
+}
+
+/* ------------------------------------------------------------------ misc --- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #14324d; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #1d4568; }
+::selection { background: rgba(45, 212, 240, 0.25); }

@@ -1,0 +1,7 @@
+project_id = "free-agent-mission-control"
+
+[functions.tradingview-webhook]
+verify_jwt = false
+
+[functions.nt8-bridge]
+verify_jwt = false
